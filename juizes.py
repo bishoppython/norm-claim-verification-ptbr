@@ -23,6 +23,7 @@ import os
 import random
 import re
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -140,8 +141,22 @@ class Ollama:
         # Pré-registro (Exclusões): falha de execução é refeita com a mesma configuração e reportada.
         # Timeout (> 600 s; llama3.1 em 23/11/2026) tenta 2 vezes; persistindo, a saída conta como
         # JSON inválido (= aprovado / não contestado, o pior caso para o juiz) e fica marcada.
+        lote_reduzido = False
         for tentativa in (1, 2):
             try:
+                with urllib.request.urlopen(req, timeout=600) as r:
+                    d = json.loads(r.read())
+                break
+            except urllib.error.HTTPError as e:
+                # 29/11/2026 (emenda 4, gpt-oss): "CUDA error: illegal memory access" determinístico em alguns
+                # prompts com o lote padrão; refaz UMA vez com num_batch 128 (só o processamento do prompt em
+                # blocos menores; mesmo modelo, prompt, temperatura e semente) e marca a saída. Reportado como desvio.
+                if e.code != 500 or lote_reduzido or "CUDA" not in (msg := e.read().decode("utf-8", "replace")):
+                    raise
+                print(f"  CUDA 500 {self.nome}: refazendo com num_batch 128", flush=True)
+                corpo["options"]["num_batch"] = 128; lote_reduzido = True
+                req = urllib.request.Request(self.url + "/api/chat", data=json.dumps(corpo).encode(),
+                                             headers={"Content-Type": "application/json"})
                 with urllib.request.urlopen(req, timeout=600) as r:
                     d = json.loads(r.read())
                 break
@@ -153,7 +168,7 @@ class Ollama:
                     return {"_erro_json": "timeout", "_timeout": True}, \
                         {"tokens_in": 0, "tokens_out": 0, "seg": time.time() - t0}
         meta = {"tokens_in": d.get("prompt_eval_count", 0), "tokens_out": d.get("eval_count", 0),
-                "seg": time.time() - t0}
+                "seg": time.time() - t0, **({"num_batch_128": True} if lote_reduzido else {})}
         if self.bruto:  # MiniCheck: texto livre ("Yes"/"No"), sem JSON
             return {"texto": d["message"]["content"].strip()}, meta
         try:
@@ -175,12 +190,15 @@ class HaikuLote:
 
     def __init__(self, modo: str):
         self.modo = modo
-        self.pend = RES / "haiku_pendentes.jsonl"
+        # HAIKU_SUFIXO separa lotes novos (ex.: "_e3", juiz configurado, 28/11/2026) do lote de 24/11;
+        # na leitura, junta as respostas de todos os lotes
+        self.pend = RES / f"haiku_pendentes{os.environ.get('HAIKU_SUFIXO', '')}.jsonl"
         self.resp = {}
-        if modo == "ler" and (RES / "haiku_respostas.jsonl").exists():
-            for l in (RES / "haiku_respostas.jsonl").open(encoding="utf-8"):
-                x = json.loads(l)
-                self.resp[x["h"]] = (x["out"], x["meta"])
+        if modo == "ler":
+            for arq in sorted(RES.glob("haiku_respostas*.jsonl")):
+                for l in arq.open(encoding="utf-8"):
+                    x = json.loads(l)
+                    self.resp[x["h"]] = (x["out"], x["meta"])
 
     @staticmethod
     def h(prompt):
@@ -332,6 +350,8 @@ def julgar(dialogo: dict, juiz: str, modelo, idx, k: int, segmentacao: str, cons
             custo[c] += meta[c]
         custo["chamadas"] += 1
         custo["cache"] += bool(meta.get("cache"))
+        if meta.get("num_batch_128"):
+            custo["num_batch_128"] = custo.get("num_batch_128", 0) + 1
         return out
 
     r = {"id": dialogo["id"], "juiz": juiz, "modelo": getattr(modelo, "modelo", modelo).nome, "segmentacao": segmentacao}

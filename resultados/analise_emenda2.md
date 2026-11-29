@@ -38,11 +38,11 @@ Juízes/modelos com arquivo completo: 39. IC 95% por bootstrap (10.000 réplicas
 | gpt-oss-20b | por afirmação, sem regras | 0,57 [0,39; 0,81] | 0,64 [0,48; 0,79] | 0,61 [0,45; 0,76] | 0,44 | 0,73 | 184/184 |
 | gpt-oss-20b | por afirmação + regras (proposto) | 0,55 [0,39; 0,77] | 0,67 [0,51; 0,81] | 0,60 [0,46; 0,75] | 0,43 | 0,72 | 161/191 |
 | gpt-oss-20b | por afirmação, sem recuperação | 0,36 [0,20; 0,61] | 0,26 [0,13; 0,40] | 0,30 [0,16; 0,44] | 0,00 | 0,34 | 53/73 |
-| claude-haiku-5-5 | holístico | 0,32 [0,26; 0,38] | 0,86 [0,77; 0,93] | 0,47 [0,39; 0,54] | — | — | 0/245 |
+| claude-haiku-5-5 | holístico | 0,32 [0,26; 0,38] | 0,86 [0,77; 0,93] | 0,46 [0,39; 0,53] | — | — | 0/246 |
 | claude-haiku-5-5 | holístico + normas | 0,34 [0,28; 0,40] | 0,92 [0,85; 0,97] | 0,49 [0,43; 0,56] | — | — | 0/264 |
-| claude-haiku-5-5 | holístico (só conformidade) | 0,46 [0,37; 0,56] | 0,73 [0,63; 0,82] | 0,57 [0,48; 0,65] | — | — | 0/209 |
-| claude-haiku-5-5 | holístico por sentença | 0,30 [0,25; 0,35] | 0,94 [0,87; 0,98] | 0,45 [0,39; 0,51] | 0,13 | 0,43 | 263/268 |
-| claude-haiku-5-5 | holístico por sentença + normas | 0,26 [0,22; 0,31] | 0,97 [0,92; 1,00] | 0,42 [0,36; 0,47] | 0,53 | 0,54 | 270/278 |
+| claude-haiku-5-5 | holístico (só conformidade) | 0,46 [0,37; 0,56] | 0,75 [0,65; 0,84] | 0,57 [0,49; 0,65] | — | — | 0/215 |
+| claude-haiku-5-5 | holístico por sentença | 0,30 [0,25; 0,35] | 0,98 [0,94; 1,00] | 0,46 [0,40; 0,52] | 0,14 | 0,42 | 275/280 |
+| claude-haiku-5-5 | holístico por sentença + normas | 0,26 [0,22; 0,31] | 0,98 [0,93; 1,00] | 0,42 [0,36; 0,47] | 0,53 | 0,54 | 272/280 |
 | claude-haiku-5-5 | por afirmação, sem regras | 0,57 [0,43; 0,74] | 0,85 [0,71; 0,95] | 0,68 [0,55; 0,81] | 0,49 | 0,58 | 242/242 |
 | claude-haiku-5-5 | por afirmação + regras (proposto) | 0,56 [0,43; 0,72] | 0,85 [0,71; 0,95] | 0,68 [0,55; 0,80] | 0,48 | 0,57 | 213/243 |
 
@@ -73,7 +73,7 @@ Juízes/modelos com arquivo completo: 39. IC 95% por bootstrap (10.000 réplicas
 | gemma4-12b | 0,10 | [-0,04; 0,24] | -0,02 | [-0,17; 0,12] |
 | llama3.1-8b | -0,28 | [-0,41; -0,15] | -0,28 | [-0,41; -0,15] |
 | gpt-oss-20b | -0,12 | [-0,27; 0,02] | -0,15 | [-0,31; -0,00] |
-| claude-haiku-5-5 | -0,26 | [-0,39; -0,13] | -0,23 | [-0,36; -0,09] |
+| claude-haiku-5-5 | -0,26 | [-0,39; -0,13] | -0,22 | [-0,36; -0,09] |
 
 ## Por resposta (com e sem os 15 diálogos dos 5 erros ambíguos)
 
@@ -157,9 +157,9 @@ FAR-crítico do holístico no **mesmo falso alarme** do verificador proposto, co
 | gpt-oss-20b | holístico por sentença + normas | 0,79 | 0,08 | 0,06 | -0,02 [-0,09; 0,07] |
 | claude-haiku-5-5 | holístico | 0,85 | 0,01 | 0,01 | -0,01 [-0,03; 0,02] |
 | claude-haiku-5-5 | holístico + normas | 0,85 | 0,01 | 0,04 | 0,03 [-0,01; 0,07] |
-| claude-haiku-5-5 | holístico (só conformidade) | 0,85 | 0,01 | 0,03 | 0,02 [-0,01; 0,05] |
-| claude-haiku-5-5 | holístico por sentença | 0,85 | 0,01 | 0,03 | 0,02 [-0,02; 0,06] |
-| claude-haiku-5-5 | holístico por sentença + normas | 0,85 | 0,01 | 0,04 | 0,03 [-0,02; 0,09] |
+| claude-haiku-5-5 | holístico (só conformidade) | 0,85 | 0,01 | 0,02 | 0,01 [-0,02; 0,03] |
+| claude-haiku-5-5 | holístico por sentença | 0,85 | 0,01 | 0,02 | 0,01 [-0,02; 0,04] |
+| claude-haiku-5-5 | holístico por sentença + normas | 0,85 | 0,01 | 0,05 | 0,04 [-0,02; 0,10] |
 
 ## Ablação: sem recuperação x por afirmação sem regras (por afirmação, todas as respostas)
 

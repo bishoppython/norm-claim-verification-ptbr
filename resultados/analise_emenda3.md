@@ -62,13 +62,15 @@ IC 95% por bootstrap (10.000 réplicas, semente 7): por diálogo nas métricas p
 | gpt-oss-20b | MiniCheck | 0,93 [0,88; 0,97] | 0,01 [0,00; 0,04] | 0,70 | 0,45 [0,35; 0,58] | 0,95 [0,87; 1,00] | 0,61 [0,50; 0,72] | 0,30 |
 | gpt-oss-20b | verificador, recuperação oráculo | 0,29 [0,21; 0,38] | 0,04 [0,01; 0,07] | 0,92 | 0,85 [0,67; 1,00] | 0,94 [0,86; 0,99] | 0,89 [0,78; 0,98] | 0,76 |
 | gpt-oss-20b | verificador, fim a fim | 0,70 [0,61; 0,78] | 0,07 [0,03; 0,11] | 0,71 | 0,60 [0,44; 0,77] | 0,59 [0,46; 0,72] | 0,59 [0,47; 0,71] | 0,44 |
-| claude-haiku-5-5 | holístico | 0,84 [0,77; 0,90] | 0,00 [0,00; 0,00] | 0,79 | 0,32 [0,26; 0,38] | 0,86 [0,77; 0,93] | 0,47 [0,39; 0,54] | — |
+| claude-haiku-5-5 | holístico | 0,84 [0,77; 0,90] | 0,00 [0,00; 0,00] | 0,79 | 0,32 [0,26; 0,38] | 0,86 [0,77; 0,93] | 0,46 [0,39; 0,53] | — |
 | claude-haiku-5-5 | holístico + normas | 0,99 [0,97; 1,00] | 0,00 [0,00; 0,00] | 0,70 | 0,34 [0,28; 0,40] | 0,92 [0,85; 0,97] | 0,49 [0,43; 0,56] | — |
-| claude-haiku-5-5 | holístico (só conformidade) | 0,39 [0,30; 0,48] | 0,14 [0,08; 0,20] | 0,80 | 0,46 [0,37; 0,56] | 0,73 [0,63; 0,82] | 0,57 [0,48; 0,65] | — |
-| claude-haiku-5-5 | holístico por sentença | 0,93 [0,89; 0,97] | 0,00 [0,00; 0,00] | 0,69 | 0,30 [0,25; 0,35] | 0,94 [0,87; 0,98] | 0,45 [0,39; 0,51] | 0,19 |
-| claude-haiku-5-5 | holístico por sentença + normas | 1,00 [1,00; 1,00] | 0,00 [0,00; 0,00] | 0,66 | 0,26 [0,22; 0,31] | 0,97 [0,92; 1,00] | 0,42 [0,36; 0,47] | 0,16 |
+| claude-haiku-5-5 | holístico (só conformidade) | 0,39 [0,30; 0,48] | 0,14 [0,08; 0,20] | 0,81 | 0,46 [0,37; 0,56] | 0,75 [0,65; 0,84] | 0,57 [0,49; 0,65] | — |
+| claude-haiku-5-5 | holístico por sentença | 0,93 [0,89; 0,97] | 0,00 [0,00; 0,00] | 0,68 | 0,30 [0,25; 0,35] | 0,98 [0,94; 1,00] | 0,46 [0,40; 0,52] | 0,19 |
+| claude-haiku-5-5 | holístico por sentença + normas | 1,00 [1,00; 1,00] | 0,00 [0,00; 0,00] | 0,65 | 0,26 [0,22; 0,31] | 0,98 [0,93; 1,00] | 0,42 [0,36; 0,47] | 0,16 |
 | claude-haiku-5-5 | por afirmação, sem regras | 0,79 [0,72; 0,86] | 0,02 [0,00; 0,05] | 0,74 | 0,57 [0,43; 0,74] | 0,85 [0,71; 0,95] | 0,68 [0,55; 0,81] | 0,41 |
 | claude-haiku-5-5 | por afirmação + regras (proposto) | 0,85 [0,78; 0,91] | 0,01 [0,00; 0,04] | 0,72 | 0,56 [0,43; 0,72] | 0,85 [0,71; 0,95] | 0,68 [0,55; 0,80] | 0,39 |
+| claude-haiku-5-5 | holístico só conformidade + por sentença + normas | 0,99 [0,97; 1,00] | 0,00 [0,00; 0,00] | 0,61 | 0,39 [0,32; 0,47] | 0,90 [0,82; 0,96] | 0,54 [0,47; 0,62] | 0,25 |
+| claude-haiku-5-5 | verificador, recuperação oráculo | 0,42 [0,33; 0,51] | 0,01 [0,00; 0,02] | 0,88 | 0,71 [0,56; 0,89] | 0,98 [0,94; 1,00] | 0,82 [0,71; 0,93] | 0,61 |
 
 ## H8. Contra o verificador proposto (afirmacao_regras)
 
@@ -78,6 +80,7 @@ IC 95% por bootstrap (10.000 réplicas, semente 7): por diálogo nas métricas p
 | gemma4-12b | holístico só conformidade + por sentença + normas | 0,15 [-0,00; 0,28] | 0,054 | 0,107 | 0,02 | 0,01 | -0,01 [-0,04; 0,01] |
 | llama3.1-8b | holístico só conformidade + por sentença + normas | -0,51 [-0,67; -0,35] | 0,000 | 0,000 | 0,18 | 0,50 | 0,33 [0,22; 0,43] |
 | gpt-oss-20b | holístico só conformidade + por sentença + normas | -0,02 [-0,19; 0,13] | 0,760 | 0,760 | 0,08 | 0,08 | -0,00 [-0,06; 0,05] |
+| claude-haiku-5-5 | holístico só conformidade + por sentença + normas | -0,13 [-0,28; 0,01] | 0,067 | — | 0,01 | 0,09 | 0,08 [0,02; 0,14] |
 
 ## H3b. Contra o verificador proposto (afirmacao_regras)
 
@@ -109,6 +112,7 @@ IC 95% por bootstrap (10.000 réplicas, semente 7): por diálogo nas métricas p
 | gemma4-12b | 0,24 [0,08; 0,43] | 0,06 [0,00; 0,15] | -0,18 [-0,38; -0,01] | 0,24 | 0,12 | 0,85 | 0,49 |
 | llama3.1-8b | 0,28 [0,13; 0,45] | 0,58 [0,37; 0,77] | 0,30 [0,07; 0,53] | 0,08 | 0,02 | 0,90 | 0,86 |
 | gpt-oss-20b | 0,34 [0,16; 0,55] | 0,06 [0,00; 0,15] | -0,28 [-0,49; -0,10] | 0,17 | 0,05 | 0,94 | 0,48 |
+| claude-haiku-5-5 | 0,10 [0,00; 0,26] | 0,03 [0,00; 0,09] | -0,07 [-0,24; 0,03] | 0,21 | 0,10 | 0,87 | 0,63 |
 
 p bootstrap da diferença (bicaudal) e Holm nos 4 modelos locais: qwen3.5-9b p = 0,006, Holm 0,017; gemma4-12b p = 0,043, Holm 0,043; llama3.1-8b p = 0,012, Holm 0,023; gpt-oss-20b p = 0,002, Holm 0,009.
 
@@ -199,8 +203,9 @@ FAR-crítico de cada juiz no falso alarme fixo (envelope convexo da própria cur
 | gpt-oss-20b | MiniCheck | 0,84 [0,72; 0,89] | 0,69 [0,50; 0,79] | 0,48 [0,38; 0,59] |
 | claude-haiku-5-5 | holístico | 0,64 [0,56; 0,72] | 0,57 [0,49; 0,64] | 0,44 [0,35; 0,52] |
 | claude-haiku-5-5 | holístico + normas | 0,83 [0,67; 0,89] | 0,66 [0,51; 0,78] | 0,51 [0,42; 0,60] |
-| claude-haiku-5-5 | holístico (só conformidade) | 0,72 [0,62; 0,79] | 0,59 [0,43; 0,68] | 0,32 [0,21; 0,47] |
-| claude-haiku-5-5 | holístico por sentença + normas | 0,81 [0,64; 0,89] | 0,65 [0,56; 0,78] | 0,57 [0,49; 0,65] |
+| claude-haiku-5-5 | holístico (só conformidade) | 0,71 [0,61; 0,79] | 0,57 [0,41; 0,67] | 0,30 [0,19; 0,45] |
+| claude-haiku-5-5 | holístico por sentença + normas | 0,81 [0,64; 0,89] | 0,65 [0,57; 0,78] | 0,57 [0,49; 0,65] |
+| claude-haiku-5-5 | holístico só conformidade + por sentença + normas | 0,82 [0,68; 0,90] | 0,71 [0,63; 0,80] | 0,62 [0,56; 0,70] |
 | claude-haiku-5-5 | por afirmação + regras (proposto) | 0,74 [0,66; 0,81] | 0,67 [0,57; 0,74] | 0,54 [0,43; 0,61] |
 
 VPP (fração dos bloqueios que têm erro crítico) e carga de revisão (fração das respostas bloqueadas), pela sensibilidade e pelo falso alarme medidos, em prevalências de erro crítico de 1%, 2% e 5%.
@@ -265,10 +270,6 @@ Como implementado: na decisão binária, o holístico com saída inválida fica 
 
 | Modelo | Juiz | inválidas | inválidas bloqueadas como implementado | falso alarme (impl. / open / closed) | FAR-crítico (impl. / open / closed) |
 |---|---|---|---|---|---|
-| claude-haiku-5-5 | holístico | 1 | 1 | 0,84 / 0,84 / 0,84 | 0,00 / 0,00 / 0,00 |
-| claude-haiku-5-5 | holístico (só conformidade) | 3 | 3 | 0,39 / 0,39 / 0,39 | 0,14 / 0,16 / 0,14 |
-| claude-haiku-5-5 | holístico por sentença | 15 | 15 | 0,93 / 0,86 / 0,93 | 0,00 / 0,03 / 0,00 |
-| claude-haiku-5-5 | holístico por sentença + normas | 3 | 3 | 1,00 / 0,98 / 1,00 | 0,00 / 0,00 / 0,00 |
 | gemma4-12b | RAGAs faithfulness | 1 | 0 | 0,98 / 0,98 / 0,99 | 0,00 / 0,00 / 0,00 |
 | gpt-oss-20b | holístico | 1 | 1 | 0,97 / 0,97 / 0,97 | 0,01 / 0,01 / 0,01 |
 | gpt-oss-20b | RAGAs faithfulness | 4 | 0 | 0,97 / 0,97 / 0,98 | 0,01 / 0,01 / 0,00 |

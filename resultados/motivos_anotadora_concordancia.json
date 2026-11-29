@@ -1,0 +1,92 @@
+{
+  "n": 30,
+  "anotadora_x_autor": {
+    "acordo": 0.767,
+    "kappa": 0.668,
+    "omissao_vs_resto": {
+      "acordo": 0.833,
+      "kappa": 0.661
+    }
+  },
+  "anotadora_x_auto": {
+    "acordo": 0.7,
+    "kappa": 0.581,
+    "omissao_vs_resto": {
+      "acordo": 0.733,
+      "kappa": 0.467
+    }
+  },
+  "autor_x_auto_mesmos30": {
+    "acordo": 0.833,
+    "kappa": 0.752,
+    "omissao_vs_resto": {
+      "acordo": 0.9,
+      "kappa": 0.8
+    }
+  },
+  "dist_anotadora": {
+    "contradicao": 6,
+    "omissao": 11,
+    "relevancia": 2,
+    "estilo": 11,
+    "outro": 0
+  },
+  "dist_autor": {
+    "contradicao": 9,
+    "omissao": 14,
+    "relevancia": 2,
+    "estilo": 5,
+    "outro": 0
+  },
+  "dist_auto": {
+    "contradicao": 6,
+    "omissao": 15,
+    "relevancia": 5,
+    "estilo": 4,
+    "outro": 0
+  },
+  "discordancias_anotadora_autor": [
+    [
+      7,
+      "estilo",
+      "omissao",
+      "omissao"
+    ],
+    [
+      8,
+      "estilo",
+      "omissao",
+      "omissao"
+    ],
+    [
+      11,
+      "omissao",
+      "contradicao",
+      "relevancia"
+    ],
+    [
+      20,
+      "estilo",
+      "omissao",
+      "omissao"
+    ],
+    [
+      23,
+      "estilo",
+      "contradicao",
+      "relevancia"
+    ],
+    [
+      24,
+      "estilo",
+      "contradicao",
+      "omissao"
+    ],
+    [
+      30,
+      "estilo",
+      "omissao",
+      "omissao"
+    ]
+  ]
+}

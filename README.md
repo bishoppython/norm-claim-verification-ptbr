@@ -11,11 +11,19 @@ Code comments and data are in Brazilian Portuguese; the dialogues are synthetic 
 | `fontes/` | The 12 norms as collected (with `inventario.csv`: URL, access date, SHA-256), the 409 articles and the bge-m3 embeddings |
 | `fatos_norma.jsonl` | 61 norm facts, each with provision, verbatim excerpt, severity and planted errors (84) |
 | `dialogos.jsonl` | Main set: 300 stratified synthetic dialogues (seeds 101–103) with claim-level ground truth |
+| `dialogos_compostos.jsonl` | Amendment 4: the same 300 dialogues with two or three claims joined per sentence, with each claim's span |
 | `piloto.jsonl` | 30-dialogue pilot (seed 1), not used in the analysis |
 | `resultados/` | Every judge output (4 models × 8 judges + end-to-end; Claude Haiku 5.5 × 7 judges), logs, prompt caches, `analise.md`/`analise.json` (main analysis), `analise_emenda2.md`/`.json` (amendment 2, localisation, two-level CIs, convex-hull comparison, sensitivity), `concordancia_anotador.md` |
-| `anotador/` | Ground-truth validation spreadsheet as filled by the independent annotator (item comments in Portuguese); amendment-3 labelling spreadsheets as filled (`localizacao_rotulador.xlsx`, independent labeller; `motivos_rotulador.xlsx`, first author) and their keys (`*_chave.csv`) |
+| `anotador/` | Ground-truth validation spreadsheet as filled by the independent annotator (item comments in Portuguese); amendment-3 labelling spreadsheets as filled (`localizacao_rotulador.xlsx`, independent labeller; `motivos_rotulador.xlsx`, first author; `motivos_anotadora.xlsx`, 30 of those reasons relabelled by the independent annotator) and their keys (`*_chave.csv`) |
 | `auditoria_h5*.csv` | Manual check of 50 holistic problems (first author) and the matching automatic labels |
-| `PREREGISTRATION.md` | Preregistration as frozen before the main run, with amendments 1–3 and the post-run notes |
+| `PREREGISTRATION.md` | Preregistration as frozen before the main run, with amendments 1–4 and the post-run notes |
+
+## Changes in v1.3.0
+- Amendment 4 (pushed before its first run): answers with compound sentences (`compor_frases.py` -> `dialogos_compostos.jsonl`), configured holistic judge with retrieval by gold claim (C1) and by sentence (C2), and the verifier end to end (V), on the four open models (`rodar_emenda4.sh`); `analise_emenda4.py` tests H11 and H12 with the two-level bootstrap, Holm correction and the decision rule (`resultados/analise_emenda4.md`).
+- `juizes.py`: punctuation segmentation and retrieval by sentence for amendment 4; a single resend with `num_batch` 128 when Ollama returns a CUDA memory error (5 of 2,973 gpt-oss requests, flagged as `num_batch_128` in the outputs).
+- Claude Haiku 5.5: the verifier with oracle retrieval, and the 22 responses truncated at 1,024 tokens resent with 2,048 (`haiku_lote.py`; no decision changed).
+- Reviewer-requested exploratory analyses (`extras_parecer3.py`): AUC intervals, configured judge against the per-sentence judge with norms, tokens per model; `tabelas_artigo.py` builds Tables 2 and 3.
+- Independent relabelling of 30 reasons for rejection (`preparar_motivos_anotadora.py`, `concordancia_motivos_anotadora.py`).
 
 ## Changes in v1.2.1
 - Revised manuscript title ("narrow" instead of "close" the gap).
@@ -46,6 +54,8 @@ python analise.py                          # preregistered analysis -> resultado
 python analise_emenda2.py                  # amendment 2 and block-2 analyses -> resultados/analise_emenda2.md
 python concordancia_anotador.py anotador/validacao_gabarito_preenchida.xlsx
 python analise_emenda3.py                  # amendment 3 -> resultados/analise_emenda3.md
+python compor_frases.py && ./rodar_emenda4.sh   # amendment 4 (compound sentences)
+python analise_emenda4.py                  # amendment 4 -> resultados/analise_emenda4.md
 python figura_curvas.py                    # Fig. 1
 ```
 

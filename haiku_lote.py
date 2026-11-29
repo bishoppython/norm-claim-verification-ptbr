@@ -19,12 +19,15 @@ from pathlib import Path
 AQUI = Path(__file__).parent
 RES = AQUI / "resultados"
 MODELO = "claude-haiku-5-5"
-TETO_USD = 1.00
+SUF = os.environ.get("HAIKU_SUFIXO", "")  # "_e3": lote do juiz configurado (28/11/2026), saldo restante US$ 0,73
+TETO_USD = 1.00 if not SUF else 0.70
 P_IN, P_OUT = 0.10 / 2 / 1e6, 0.50 / 2 / 1e6  # lote = 50% do preço padrão
-MAX_TOKENS = 1024
+MAX_TOKENS = int(os.environ.get("HAIKU_MAX_TOKENS", 1024))  # 2048 para refazer as truncadas (m9, 28/11/2026)
 JUIZES = ["holistico", "holistico_normas", "holistico_conformidade", "holistico_sentencas",
           "holistico_sentencas_normas", "afirmacao", "afirmacao_regras"]
-ESTADO = RES / "haiku_lote_estado.json"
+if os.environ.get("HAIKU_JUIZES"):
+    JUIZES = os.environ["HAIKU_JUIZES"].split(",")
+ESTADO = RES / f"haiku_lote_estado{SUF}.json"
 
 
 def cliente():
@@ -36,18 +39,32 @@ def cliente():
 
 def prompts():
     vistos = {}
-    for l in (RES / "haiku_pendentes.jsonl").open(encoding="utf-8"):
+    for l in (RES / f"haiku_pendentes{SUF}.jsonl").open(encoding="utf-8"):
         x = json.loads(l)
         vistos.setdefault(x["h"], x["prompt"])
     return vistos
 
 
 def gravar():
-    (RES / "haiku_pendentes.jsonl").unlink(missing_ok=True)
+    (RES / f"haiku_pendentes{SUF}.jsonl").unlink(missing_ok=True)
+    rec = os.environ.get("HAIKU_RECUPERACAO", "hibrida")  # "oraculo": verificador com o artigo gold (R3)
     for j in JUIZES:
         subprocess.run([sys.executable, "juizes.py", "--juiz", j, "--modelo", MODELO, "--dialogos", "dialogos.jsonl",
-                        "--recuperacao", "hibrida"], cwd=AQUI, check=True, env=dict(os.environ, HAIKU_MODO="gravar"))
+                        "--recuperacao", rec], cwd=AQUI, check=True, env=dict(os.environ, HAIKU_MODO="gravar"))
     print("prompts únicos:", len(prompts()))
+
+
+def truncadas():
+    """m9: junta os prompts do lote de 24/11 que pararam no limite de tokens, para refazer com HAIKU_MAX_TOKENS maior."""
+    hs = {json.loads(l)["h"] for l in (RES / "haiku_respostas.jsonl").open(encoding="utf-8")
+          if json.loads(l)["meta"].get("stop") == "max_tokens"}
+    todos = {}
+    for l in (RES / "haiku_pendentes.jsonl").open(encoding="utf-8"):
+        x = json.loads(l); todos.setdefault(x["h"], x["prompt"])
+    with (RES / f"haiku_pendentes{SUF}.jsonl").open("w", encoding="utf-8") as f:
+        for h in sorted(hs):
+            f.write(json.dumps({"h": h, "prompt": todos[h]}, ensure_ascii=False) + "\n")
+    print("truncadas:", len(hs))
 
 
 def params(prompt):
@@ -84,6 +101,14 @@ def extrair_json(txt):
     try:
         return json.loads(txt)
     except json.JSONDecodeError:
+        # 28/11/2026: o Haiku às vezes cerca o JSON com ```json ou acrescenta uma "Observação" depois;
+        # lê o primeiro objeto completo (no lote de 24/11 as 22 inválidas eram todas truncadas: nada muda lá)
+        i = txt.find("{")
+        if i >= 0:
+            try:
+                return json.JSONDecoder().raw_decode(txt[i:])[0]
+            except json.JSONDecodeError:
+                pass
         m = re.search(r"\{.*\}", txt, re.S)
         if m:
             try:
@@ -104,7 +129,7 @@ def coletar():
         time.sleep(60)
     tin = tout = 0
     n_ok = n_err = 0
-    with (RES / "haiku_respostas.jsonl").open("w", encoding="utf-8") as f:
+    with (RES / f"haiku_respostas{SUF}.jsonl").open("w", encoding="utf-8") as f:
         for r in c.messages.batches.results(est["id"]):
             if r.result.type != "succeeded":
                 n_err += 1
@@ -124,4 +149,4 @@ def coletar():
 
 
 if __name__ == "__main__":
-    {"gravar": gravar, "enviar": enviar, "coletar": coletar}[sys.argv[1]]()
+    {"gravar": gravar, "enviar": enviar, "coletar": coletar, "truncadas": truncadas}[sys.argv[1]]()

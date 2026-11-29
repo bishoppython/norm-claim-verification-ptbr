@@ -1,0 +1,470 @@
+ok: 300 respostas, 1010 frases construídas
+=== qwen3.5:9b C1 (frases compostas, recuperação pela afirmação) 28/11 02:39:45
+holistico_conformidade_sentencas_normas / qwen3.5:9b: 300 pendentes de 300 -> holistico_conformidade_sentencas_normas__qwen3.5-9b__pontuacao__hibrida__dialogos_compostos.jsonl
+  10/300
+  20/300
+  30/300
+  40/300
+  50/300
+  60/300
+  70/300
+  80/300
+  90/300
+  100/300
+  110/300
+  120/300
+  130/300
+  140/300
+  150/300
+  160/300
+  170/300
+  180/300
+  190/300
+  200/300
+  210/300
+  220/300
+  230/300
+  240/300
+  250/300
+  260/300
+  270/300
+  280/300
+  290/300
+  300/300
+=== qwen3.5:9b C2 (frases compostas, recuperação pela frase) 28/11 04:54:47
+holistico_conformidade_sentencas_normas / qwen3.5:9b: 300 pendentes de 300 -> holistico_conformidade_sentencas_normas__qwen3.5-9b__pontuacao__hibrida-frase__dialogos_compostos.jsonl
+  10/300
+  20/300
+  30/300
+  40/300
+  50/300
+  60/300
+  70/300
+  80/300
+  90/300
+  100/300
+  110/300
+  120/300
+  130/300
+  140/300
+  150/300
+  160/300
+  170/300
+  180/300
+  190/300
+  200/300
+  210/300
+  220/300
+  230/300
+  240/300
+  250/300
+  260/300
+  270/300
+  280/300
+  290/300
+  300/300
+=== gemma4:12b C1 (frases compostas, recuperação pela afirmação) 28/11 06:55:19
+holistico_conformidade_sentencas_normas / gemma4:12b: 300 pendentes de 300 -> holistico_conformidade_sentencas_normas__gemma4-12b__pontuacao__hibrida__dialogos_compostos.jsonl
+  10/300
+  20/300
+  30/300
+  40/300
+  50/300
+  60/300
+  70/300
+  80/300
+  90/300
+  100/300
+  110/300
+  120/300
+  130/300
+  140/300
+  150/300
+  160/300
+  170/300
+  180/300
+  190/300
+  200/300
+  210/300
+  220/300
+  230/300
+  240/300
+  250/300
+  260/300
+  270/300
+  280/300
+  290/300
+  300/300
+=== gemma4:12b C2 (frases compostas, recuperação pela frase) 28/11 08:35:06
+holistico_conformidade_sentencas_normas / gemma4:12b: 300 pendentes de 300 -> holistico_conformidade_sentencas_normas__gemma4-12b__pontuacao__hibrida-frase__dialogos_compostos.jsonl
+  10/300
+  20/300
+  30/300
+  40/300
+  50/300
+  60/300
+  70/300
+  80/300
+  90/300
+  100/300
+  110/300
+  120/300
+  130/300
+  140/300
+  150/300
+  160/300
+  170/300
+  180/300
+  190/300
+  200/300
+  210/300
+  220/300
+  230/300
+  240/300
+  250/300
+  260/300
+  270/300
+  280/300
+  290/300
+  300/300
+=== llama3.1:8b C1 (frases compostas, recuperação pela afirmação) 28/11 10:40:11
+holistico_conformidade_sentencas_normas / llama3.1:8b: 300 pendentes de 300 -> holistico_conformidade_sentencas_normas__llama3.1-8b__pontuacao__hibrida__dialogos_compostos.jsonl
+  10/300
+  20/300
+  30/300
+  40/300
+  50/300
+  60/300
+  70/300
+  80/300
+  90/300
+  100/300
+  110/300
+  120/300
+  130/300
+  140/300
+  150/300
+  160/300
+  170/300
+  180/300
+  190/300
+  200/300
+  210/300
+  220/300
+  230/300
+  240/300
+  250/300
+  260/300
+  270/300
+  280/300
+  290/300
+  300/300
+=== llama3.1:8b C2 (frases compostas, recuperação pela frase) 28/11 11:18:43
+holistico_conformidade_sentencas_normas / llama3.1:8b: 300 pendentes de 300 -> holistico_conformidade_sentencas_normas__llama3.1-8b__pontuacao__hibrida-frase__dialogos_compostos.jsonl
+  10/300
+  20/300
+  30/300
+  40/300
+  50/300
+  60/300
+  70/300
+  80/300
+  90/300
+  100/300
+  110/300
+  120/300
+  130/300
+  140/300
+  150/300
+  160/300
+  170/300
+  180/300
+  190/300
+  200/300
+  210/300
+  220/300
+  230/300
+  240/300
+  250/300
+  260/300
+  270/300
+  280/300
+  290/300
+  300/300
+=== gpt-oss:20b C1 (frases compostas, recuperação pela afirmação) 28/11 12:32:06
+holistico_conformidade_sentencas_normas / gpt-oss:20b: 300 pendentes de 300 -> holistico_conformidade_sentencas_normas__gpt-oss-20b__pontuacao__hibrida__dialogos_compostos.jsonl
+  10/300
+  20/300
+  30/300
+  40/300
+  50/300
+  60/300
+  70/300
+  80/300
+  90/300
+  100/300
+  110/300
+  120/300
+  130/300
+  140/300
+  150/300
+  160/300
+  170/300
+  180/300
+  190/300
+  200/300
+  210/300
+  220/300
+  230/300
+  240/300
+  250/300
+  260/300
+  270/300
+  280/300
+  290/300
+  300/300
+=== gpt-oss:20b C2 (frases compostas, recuperação pela frase) 28/11 14:19:09
+holistico_conformidade_sentencas_normas / gpt-oss:20b: 300 pendentes de 300 -> holistico_conformidade_sentencas_normas__gpt-oss-20b__pontuacao__hibrida-frase__dialogos_compostos.jsonl
+  10/300
+  20/300
+  30/300
+  40/300
+  50/300
+  60/300
+  70/300
+  80/300
+  90/300
+  100/300
+  110/300
+  120/300
+  130/300
+  140/300
+  150/300
+  160/300
+  170/300
+  180/300
+  190/300
+  200/300
+  210/300
+  220/300
+  230/300
+  240/300
+  250/300
+  260/300
+  270/300
+  280/300
+  290/300
+  300/300
+=== qwen3.5:9b V (verificador fim a fim nas frases compostas) 28/11 16:33:51
+afirmacao_regras / qwen3.5:9b: 300 pendentes de 300 -> afirmacao_regras__qwen3.5-9b__llm__hibrida__dialogos_compostos.jsonl
+  10/300
+  20/300
+  30/300
+  40/300
+  50/300
+  60/300
+  70/300
+  80/300
+  90/300
+  100/300
+  110/300
+  120/300
+  130/300
+  140/300
+  150/300
+  160/300
+  170/300
+  180/300
+  190/300
+  200/300
+  210/300
+  220/300
+  230/300
+  240/300
+  250/300
+  260/300
+  270/300
+  280/300
+  290/300
+  300/300
+=== gemma4:12b V (verificador fim a fim nas frases compostas) 28/11 18:41:56
+afirmacao_regras / gemma4:12b: 300 pendentes de 300 -> afirmacao_regras__gemma4-12b__llm__hibrida__dialogos_compostos.jsonl
+  10/300
+  20/300
+  30/300
+  40/300
+  50/300
+  60/300
+  70/300
+  80/300
+  90/300
+  100/300
+  110/300
+  120/300
+  130/300
+  140/300
+  150/300
+  160/300
+  170/300
+  180/300
+  190/300
+  200/300
+  210/300
+  220/300
+  230/300
+  240/300
+  250/300
+  260/300
+  270/300
+  280/300
+  290/300
+  300/300
+=== llama3.1:8b V (verificador fim a fim nas frases compostas) 28/11 22:56:24
+afirmacao_regras / llama3.1:8b: 300 pendentes de 300 -> afirmacao_regras__llama3.1-8b__llm__hibrida__dialogos_compostos.jsonl
+  10/300
+  20/300
+  30/300
+  40/300
+  50/300
+  60/300
+  70/300
+  80/300
+  90/300
+  100/300
+  110/300
+  120/300
+  130/300
+  140/300
+  150/300
+  160/300
+  170/300
+  180/300
+  190/300
+  200/300
+  210/300
+  220/300
+  230/300
+  240/300
+  250/300
+  260/300
+  270/300
+  280/300
+  290/300
+  300/300
+=== gpt-oss:20b V (verificador fim a fim nas frases compostas) 29/11 03:10:08
+afirmacao_regras / gpt-oss:20b: 300 pendentes de 300 -> afirmacao_regras__gpt-oss-20b__llm__hibrida__dialogos_compostos.jsonl
+  10/300
+  20/300
+  30/300
+Traceback (most recent call last):
+  File "./juizes.py", line 482, in <module>
+    main()
+  File "./juizes.py", line 475, in main
+    r = julgar(d, a.juiz, modelo, idx, a.k, a.segmentacao, a.consulta)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./juizes.py", line 400, in julgar
+    ext = chamar(P_EXTRAIR.format(resposta=dialogo["resposta"])).get("afirmacoes") or []
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./juizes.py", line 333, in chamar
+    out, meta = modelo.gerar(prompt)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "./juizes.py", line 237, in gerar
+    out, meta = self.modelo.gerar(prompt)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./juizes.py", line 145, in gerar
+    with urllib.request.urlopen(req, timeout=600) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+FALHOU gpt-oss:20b V
+=== fim 29/11 03:50:45
+=== gpt-oss:20b V RETOMADA após HTTP 500 do Ollama 29/11 11:55:18
+afirmacao_regras / gpt-oss:20b: 263 pendentes de 300 -> afirmacao_regras__gpt-oss-20b__llm__hibrida__dialogos_compostos.jsonl
+Traceback (most recent call last):
+  File "./juizes.py", line 482, in <module>
+    main()
+  File "./juizes.py", line 475, in main
+    r = julgar(d, a.juiz, modelo, idx, a.k, a.segmentacao, a.consulta)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./juizes.py", line 400, in julgar
+    ext = chamar(P_EXTRAIR.format(resposta=dialogo["resposta"])).get("afirmacoes") or []
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./juizes.py", line 333, in chamar
+    out, meta = modelo.gerar(prompt)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "./juizes.py", line 237, in gerar
+    out, meta = self.modelo.gerar(prompt)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./juizes.py", line 145, in gerar
+    with urllib.request.urlopen(req, timeout=600) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+FALHOU gpt-oss:20b V (tentativa 1) 11:55
+=== gpt-oss:20b V RETOMADA com reserva num_batch 128 para CUDA 500 29/11 11:58:12
+afirmacao_regras / gpt-oss:20b: 263 pendentes de 300 -> afirmacao_regras__gpt-oss-20b__llm__hibrida__dialogos_compostos.jsonl
+  CUDA 500 gpt-oss:20b: refazendo com num_batch 128
+  CUDA 500 gpt-oss:20b: refazendo com num_batch 128
+  10/263
+  20/263
+  30/263
+  40/263
+  50/263
+  CUDA 500 gpt-oss:20b: refazendo com num_batch 128
+  60/263
+  70/263
+  80/263
+  90/263
+  100/263
+  110/263
+  120/263
+  130/263
+  140/263
+  150/263
+  160/263
+  170/263
+  180/263
+  190/263
+  200/263
+  210/263
+  CUDA 500 gpt-oss:20b: refazendo com num_batch 128
+  220/263
+  230/263
+  CUDA 500 gpt-oss:20b: refazendo com num_batch 128
+  240/263
+  250/263
+  260/263
+  263/263
+=== fim gpt-oss V rc=0 29/11 16:50:11
